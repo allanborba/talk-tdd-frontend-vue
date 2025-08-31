@@ -1,10 +1,12 @@
 export default class HierarchicalItem {
   private eap: string
-  private paid: number = 0
-  private progress: number = 0
+  private paid: number
+  private progress: number
   
-  constructor(eap: string) {
+  constructor({eap, paid, progress}: {eap: string, paid: number, progress: number}) {
     this.eap = eap
+    this.paid = paid
+    this.progress = progress
   }
 
   getEap(): string {

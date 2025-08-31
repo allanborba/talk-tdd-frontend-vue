@@ -25,5 +25,9 @@ describe("HierarchicalItem", () => {
   })
 })
 
-export const hierarchicalItemFixture: HierarchicalItem = new HierarchicalItem("01")
+export const hierarchicalItemFixture: HierarchicalItem = new HierarchicalItem({
+  eap: "01",
+  paid: 70,
+  progress: 0.5,
+})
   
