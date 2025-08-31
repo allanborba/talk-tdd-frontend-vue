@@ -31,6 +31,12 @@ describe("HierarchicalItem", () => {
 
     expect(item.getTrend()).toBe(170)
   })
+
+  test("when paid is zero, the trend is the same as budget", () => {
+    const item: HierarchicalItem = new HierarchicalItem({ ...defaultHierarchicalItemInput, paid: 0 })
+
+    expect(item.getTrend()).toBe(100)
+  })
 })
 
 export const defaultHierarchicalItemInput: HierarchicalItemInput = {

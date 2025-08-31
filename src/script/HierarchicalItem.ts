@@ -24,7 +24,8 @@ export default class HierarchicalItem {
 
   getTrend(): number {
     if (this.progress === 0) return this.paid + this.budget
-    
+    if (this.paid === 0) return this.budget
+
     return this.paid / this.progress
   }
 }
