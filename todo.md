@@ -12,11 +12,11 @@ Quero visualizar meus itens de orçamento numa tabela com as seguintes colunas:
 - [X] Apresentar inicialmente apenas primeiro nível
 
 - [ ] Apresentar todos os valores do item
-- [ ] A tendência do item é a projeção linear entre o percentual de avanço físico e o valor pago corrente
-  - [ ] Se percentual for zero?
-  - [ ] Se percentual for 100%?
+- [X] A tendência do item é a projeção linear entre o percentual de avanço físico e o valor pago corrente
+  - [X] Se percentual for zero?
+  - [X] Se percentual for 100%?
   - [X] Se percentual for 50%?
-  - [ ] Se orçado for 0?
+  - [X] Se orçado for 0?
 
 - [ ] O desvio é a diferença entre a tendência e o orçado
 
