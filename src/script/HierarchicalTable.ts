@@ -8,6 +8,6 @@ export default class HierarchicalTable {
   }
 
   showItems(): HierarchicalItem[] {
-    return this.items.filter(i => i.getEap().split(".").length === 1)
+    return this.items.filter(i => i.isRoot())
   }
 }

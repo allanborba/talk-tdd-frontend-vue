@@ -28,4 +28,8 @@ export default class HierarchicalItem {
 
     return this.paid / this.progress
   }
+
+  isRoot(): boolean {
+    return this.getEap().split(".").length === 1
+  }
 }
