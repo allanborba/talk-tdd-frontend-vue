@@ -1,16 +1,26 @@
-import { describe, test, expect } from "vitest"
+import { describe, test, expect, beforeEach } from "vitest"
 import HierarchicalTablePresenter from "../HierarchicalTablePresenter"
 import { hierarchicalItemsInputFixture } from "./fixtures"
+import Notifier from "../Notifier"
+
+let presenter: HierarchicalTablePresenter
+let version: number
+let notifier: Notifier
 
 describe("HierarchicalTablePresenter", () => {
-  test("when initialize, bring all first level items", () => {
-    const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture)
+  beforeEach(() => {
+    notifier = new Notifier()
+    presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture, notifier)
+    version = 0
 
+    notifier.subscribe(() => version++)
+  })
+
+  test("when initialize, bring all first level items", () => {
     expect(presenter.getItems().length).toEqual(2)
   })
 
   test("present all items properties", () => {
-    const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture)
     const item = presenter.getItems()[0]
 
     expect(item.presentErp()).toEqual("01")
@@ -23,7 +33,6 @@ describe("HierarchicalTablePresenter", () => {
   })
 
   test("when trend is greater than budget, show deviation in red", () => {
-    const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture)
     const item = presenter.getItems()[0]
 
     expect(item.getDeviationColor()).toContain("red")
@@ -31,18 +40,19 @@ describe("HierarchicalTablePresenter", () => {
 
   test("when trend is less than budget, show deviation in green", () => {
     hierarchicalItemsInputFixture[0].paid = 30
-    const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture)
+    presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture, notifier)
+    
     const item = presenter.getItems()[0]
 
     expect(item.getDeviationColor()).toContain("green")
   })
 
   test("when open item, show all subitems of this item", () => {
-    const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture)
     const item = presenter.getItems()[0]
 
     presenter.toggleItem(item)
 
     expect(presenter.getItems().length).toEqual(4)
+    expect(version).toEqual(1)
   })
 })

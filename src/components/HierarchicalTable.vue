@@ -13,11 +13,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr 
-          v-for="item in presenter.getItems()" 
-          :key="item.presentErp()" 
-          @click="presenter.toggleItem(item)"
-        >
+        <tr  v-for="item in items"  :key="item.presentErp()"  @click="presenter.toggleItem(item)">
           <td>{{ item.presentErp() }}</td>
           <td>{{ item.presentDescription() }}</td>
           <td>{{ item.presentBudget() }}</td>
@@ -33,9 +29,18 @@
 
 <script setup lang="ts">
 import HierarchicalTablePresenter from '@/script/HierarchicalTablePresenter';
+import Notifier from '@/script/Notifier';
 import { hierarchicalItemsInputFixture } from '@/script/__tests__/fixtures';
+import { shallowRef } from 'vue';
 
-const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture)
+const notifier = new Notifier()
+const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture, notifier)
+
+const items = shallowRef(presenter.getItems())
+
+notifier.subscribe(() => {
+  items.value = presenter.getItems()
+})
 
 </script>
 
