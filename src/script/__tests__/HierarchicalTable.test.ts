@@ -6,29 +6,24 @@ import { defaultHierarchicalItemInput } from "./HierarchicalItem.test"
 
 describe("HierarchicalTable", () => {
   test("when table has subitems, show only first level items when initialize", () => {
-    const items: HierarchicalItem[] = [
-      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01"}),
-      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.01"}),
-      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "02"}),
-    ]
+    const table: HierarchicalTable = new HierarchicalTable(hierarchicalItemsFixture)
 
-    const table: HierarchicalTable = new HierarchicalTable(items)
-
-    expect(table.showItems()).toEqual([items[0], items[2]])
+    expect(table.showItems()).toEqual([hierarchicalItemsFixture[0], hierarchicalItemsFixture[3]])
   })
 
   test("when set closed item to show subitems, show all subitems of this item", () => {
-    const items: HierarchicalItem[] = [
-      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01"}),
-      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.01"}),
-      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.02"}),
-      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "02"}),
-    ]
-
-    const table: HierarchicalTable = new HierarchicalTable(items)
+    const table: HierarchicalTable = new HierarchicalTable(hierarchicalItemsFixture)
     
-    table.openItem(items[0])
+    table.openItem(hierarchicalItemsFixture[0])
 
-    expect(table.showItems()).toEqual(items)
+    expect(table.showItems()).toEqual(hierarchicalItemsFixture)
   })
 })
+
+const hierarchicalItemsFixture: HierarchicalItem[] = [
+  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01"}),
+  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.01"}),
+  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.02"}),
+  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "02"}),
+]
+  
