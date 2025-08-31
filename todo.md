@@ -15,9 +15,9 @@ Quero visualizar meus itens de orçamento numa tabela com as seguintes colunas:
 - [ ] A tendência do item é a projeção linear entre o percentual de avanço físico e o valor pago corrente
   - [ ] Se percentual for zero?
   - [ ] Se percentual for 100%?
-  - [ ] Se percentual for 50%?
+  - [X] Se percentual for 50%?
   - [ ] Se orçado for 0?
-  
+
 - [ ] O desvio é a diferença entre a tendência e o orçado
 
 - [ ] Os níveis são condicionados pelo código EAP, onde nível 1 seria "01", e os níveis 2 desse item seriam "01.01", "01.02" e assim por diante.
