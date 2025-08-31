@@ -17,6 +17,7 @@ Quero visualizar meus itens de orçamento numa tabela com as seguintes colunas:
   - [X] Se percentual for 100%?
   - [X] Se percentual for 50%?
   - [X] Se orçado for 0?
+  - [X] Se pago for 0?
 
 - [ ] O desvio é a diferença entre a tendência e o orçado
 
