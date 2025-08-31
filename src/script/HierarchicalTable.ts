@@ -8,6 +8,6 @@ export default class HierarchicalTable {
   }
 
   showItems(): HierarchicalItem[] {
-    return []
+    return this.items
   }
 }
