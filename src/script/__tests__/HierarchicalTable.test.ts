@@ -16,4 +16,19 @@ describe("HierarchicalTable", () => {
 
     expect(table.showItems()).toEqual([items[0], items[2]])
   })
+
+  test("when set closed item to show subitems, show all subitems of this item", () => {
+    const items: HierarchicalItem[] = [
+      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01"}),
+      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.01"}),
+      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.02"}),
+      new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "02"}),
+    ]
+
+    const table: HierarchicalTable = new HierarchicalTable(items)
+    
+    table.openItem(items[0])
+
+    expect(table.showItems()).toEqual(items)
+  })
 })
