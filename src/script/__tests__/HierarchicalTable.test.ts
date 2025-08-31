@@ -4,10 +4,6 @@ import HierarchicalItem from "../HierarchicalItem"
 
 
 describe("HierarchicalTable", () => {
-  test("nothing", () => {
-    expect(true).toBe(true)
-  })
-  
   test("when initialize table, show only first level items", () => {
     const items: HierarchicalItem[] = [
       new HierarchicalItem("01"),
