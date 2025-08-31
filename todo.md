@@ -1,0 +1,19 @@
+# Eu como engenheiro orçamentista quero visualizar meus desvios de orçamento de forma rápida e prática. Evitando assim gasto de tempo procurando maiores pontos para atuação.
+
+Quero visualizar meus itens de orçamento numa tabela com as seguintes colunas:
+- Código EAP
+- Descrição
+- Orçado
+- Avanço físico
+- Pago
+- Tendência
+- Desvio
+
+- [ ] Apresentar inicialmente apenas primeiro nível
+- [ ] Os níveis são condicionados pelo código EAP, onde nível 1 seria "01", e os níveis 2 desse item seriam "01.01", "01.02" e assim por diante.
+- [ ] Ao clicar numa linha fechada, deve abrir o seus níveis inferiores
+- [ ] Ao clicar numa linha aberta, deve fechar o seus níveis inferiores
+- [ ] A tendência do item é a projeção linear entre o percentual de avanço físico e o valor pago corrente
+- [ ] O desvio é a diferença entre a tendência e o orçado
+- [ ] Desvio negativo deve ser exibido em vermelho
+- [ ] Desvio positivo deve ser exibido em verde
