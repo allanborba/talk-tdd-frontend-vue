@@ -8,4 +8,8 @@ export default class HierarchicalItem {
   getEap(): string {
     return this.eap
   }
+
+  getTrend(): number {
+    return 0
+  }
 }
