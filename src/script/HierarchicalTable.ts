@@ -14,7 +14,7 @@ export default class HierarchicalTable {
   }
 
   openItem(item: HierarchicalItem): void {
-    const children = this.items.filter(i => i.getEap().startsWith(item.getEap()))
+    const children = this.items.filter(i => i.isChildOf(item.getEap()))
     
     const index = this.showingItems.indexOf(item)
     const untilCurrentItem = this.showingItems.slice(0, index)

@@ -32,4 +32,8 @@ export default class HierarchicalItem {
   isRoot(): boolean {
     return this.getEap().split(".").length === 1
   }
+  
+  isChildOf(parentEap: string): boolean {
+    return this.getEap().startsWith(parentEap)
+  }
 }
