@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest"
 import HierarchicalTable from "../HierarchicalTable"
-import HierarchicalItem from "../HierarchicalItem"
-import { defaultHierarchicalItemInput } from "./HierarchicalItem.test"
+import { hierarchicalItemsFixture } from "./fixtures"
 
 let table: HierarchicalTable
 
@@ -66,13 +65,3 @@ describe("HierarchicalTable", () => {
     expect(table.showItems()).toEqual(expectedItems)
   })
 })
-
-const hierarchicalItemsFixture: HierarchicalItem[] = [
-  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01"}),
-  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.01"}),
-  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.02"}),
-  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.02.01"}),
-  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "01.02.02"}),
-  new HierarchicalItem({ ...defaultHierarchicalItemInput, eap: "02"}),
-]
-  

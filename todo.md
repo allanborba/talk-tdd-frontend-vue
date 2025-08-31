@@ -27,5 +27,5 @@ Quero visualizar meus itens de orçamento numa tabela com as seguintes colunas:
 - [X] Ao clicar numa linha aberta, deve fechar o seus níveis inferiores
   - [X] Deve fechar todos os níveis inferiores
 
-- [ ] Desvio negativo deve ser exibido em vermelho
-- [ ] Desvio positivo deve ser exibido em verde
+- [X] Desvio negativo deve ser exibido em vermelho
+- [X] Desvio positivo deve ser exibido em verde

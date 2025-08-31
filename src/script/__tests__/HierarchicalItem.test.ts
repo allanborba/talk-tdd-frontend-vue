@@ -1,5 +1,6 @@
 import { describe, test, expect } from "vitest"
-import HierarchicalItem, { type HierarchicalItemInput } from "../HierarchicalItem"
+import HierarchicalItem from "../HierarchicalItem"
+import { defaultHierarchicalItemInput, hierarchicalItemFixture } from "./fixtures"
 
 describe("HierarchicalItem", () => {
   test("when initialize item, show all properties", () => {
@@ -60,13 +61,3 @@ describe("HierarchicalItem", () => {
   })
 })
 
-export const defaultHierarchicalItemInput: HierarchicalItemInput = {
-  eap: "01",
-  description: "Item 01",
-  paid: 70,
-  progress: 0.5,
-  budget: 100,
-}
-
-export const hierarchicalItemFixture: HierarchicalItem = new HierarchicalItem(defaultHierarchicalItemInput)
-  
