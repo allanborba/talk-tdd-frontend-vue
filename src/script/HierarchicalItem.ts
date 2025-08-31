@@ -10,6 +10,6 @@ export default class HierarchicalItem {
   }
 
   getTrend(): number {
-    return 0
+    return 140
   }
 }
