@@ -13,4 +13,9 @@ describe("HierarchicalItem", () => {
 
     expect(item.getTrend()).toBe(140)
   })
+
+  test("when item 100 budgeted, 30 paid, 50% physical progress, the trend is 140", () => {
+    const item: HierarchicalItem = new HierarchicalItem("01")
+    expect(item.getTrend()).toBe(60)
+  })
 })
