@@ -6,6 +6,6 @@ export default class HierarchicalItem {
   }
 
   getEap(): string {
-    return ""
+    return this.eap
   }
 }
