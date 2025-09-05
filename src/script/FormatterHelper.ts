@@ -1,6 +1,6 @@
 export default class FormatterHelper {
   static formatMoney(value: number): string {
-    const roundedValue = value.toFixed(2)
+    const roundedValue = Math.abs(value).toFixed(2)
     const withComma = roundedValue.replace('.', ',')
     
     return `R$ ${withComma}`

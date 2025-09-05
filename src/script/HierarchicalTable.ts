@@ -19,6 +19,10 @@ export default class HierarchicalTable {
     else this.openItem(item);
   }
 
+  isLastLevel(item: HierarchicalItem): boolean {
+    return this.items.filter(i => i.isChildOf(item.getEap())).length === 0
+  }
+
   private closeItem(item: HierarchicalItem) {
     this.openedCodes.delete(item.getEap())
     this.showingItems = this.showingItems.filter(i => !i.isDescendantOf(item.getEap()));

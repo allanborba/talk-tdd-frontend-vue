@@ -13,7 +13,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr  v-for="item in items"  :key="item.presentErp()"  @click="presenter.toggleItem(item)">
+        <tr v-for="item in items"  :key="item.presentErp()" :class="presenter.itemCss(item)"  @click="presenter.toggleItem(item)">
           <td>{{ item.presentErp() }}</td>
           <td>{{ item.presentDescription() }}</td>
           <td>{{ item.presentBudget() }}</td>
@@ -30,11 +30,11 @@
 <script setup lang="ts">
 import HierarchicalTablePresenter from '@/script/HierarchicalTablePresenter';
 import Notifier from '@/script/Notifier';
-import { hierarchicalItemsInputFixture } from '@/script/__tests__/fixtures';
+import { complexHierarchicalItemsInputFixture } from '@/script/__tests__/fixtures';
 import { shallowRef } from 'vue';
 
 const notifier = new Notifier()
-const presenter = new HierarchicalTablePresenter(hierarchicalItemsInputFixture, notifier)
+const presenter = new HierarchicalTablePresenter(complexHierarchicalItemsInputFixture, notifier)
 
 const items = shallowRef(presenter.getItems())
 
@@ -77,7 +77,7 @@ notifier.subscribe(() => {
 .hierarchical-table td {
   padding: 0.875rem 1rem;
   border-bottom: 1px solid #e9ecef;
-  color: #212529;
+  color: #676767;
   transition: background-color 0.2s ease;
 }
 
@@ -96,5 +96,9 @@ notifier.subscribe(() => {
 
 .hierarchical-table tbody tr.expandable:hover {
   background-color: rgba(13, 110, 253, 0.05);
+}
+
+.bold-row {
+  font-weight: bold;
 }
 </style>

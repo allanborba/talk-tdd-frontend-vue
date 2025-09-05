@@ -55,4 +55,13 @@ describe("HierarchicalTablePresenter", () => {
     expect(presenter.getItems().length).toEqual(4)
     expect(version).toEqual(1)
   })
+
+  test("when item is last level, show all text in bold", () => {
+    const nonLastLevelIem = presenter.getItems()[0]
+    const lastLevelIem = presenter.getItems()[1]
+
+    expect(presenter.itemCss(nonLastLevelIem)).toBe("")
+    expect(presenter.itemCss(lastLevelIem)).toBe("bold-row")
+
+  })
 })

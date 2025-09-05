@@ -21,4 +21,8 @@ export default class HierarchicalTablePresenter {
     this.table.toggleItem(item.getItem())
     this.notifier.notifyChange()
   }
+
+  itemCss(item: ItemPresenter): string {
+    return this.table.isLastLevel(item.getItem()) ? "bold-row" : ""
+  }
 }
