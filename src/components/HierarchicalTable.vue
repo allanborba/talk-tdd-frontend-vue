@@ -81,21 +81,21 @@ notifier.subscribe(() => {
   transition: background-color 0.2s ease;
 }
 
-.hierarchical-table tbody tr {
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.hierarchical-table tbody tr:hover {
-  background-color: #f1f3f5;
-}
-
 .hierarchical-table tbody tr.expandable {
   position: relative;
 }
 
 .hierarchical-table tbody tr.expandable:hover {
   background-color: rgba(13, 110, 253, 0.05);
+}
+
+.expandable-row:hover {
+  background-color: #f1f3f5;
+}
+
+.expandable-row {
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .bold-row {

@@ -60,7 +60,7 @@ describe("HierarchicalTablePresenter", () => {
     const nonLastLevelIem = presenter.getItems()[0]
     const lastLevelIem = presenter.getItems()[1]
 
-    expect(presenter.itemCss(nonLastLevelIem)).toBe("")
+    expect(presenter.itemCss(nonLastLevelIem)).toBe("expandable-row")
     expect(presenter.itemCss(lastLevelIem)).toBe("bold-row")
 
   })

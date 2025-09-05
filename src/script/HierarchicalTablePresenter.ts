@@ -23,6 +23,6 @@ export default class HierarchicalTablePresenter {
   }
 
   itemCss(item: ItemPresenter): string {
-    return this.table.isLastLevel(item.getItem()) ? "bold-row" : ""
+    return this.table.isLastLevel(item.getItem()) ? "bold-row" : "expandable-row"
   }
 }
